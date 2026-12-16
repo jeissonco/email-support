@@ -12,19 +12,21 @@ The agent works on two sides:
    Discord channel, flags escalations with a priority, and raises an incident
    alert when it sees the same failure across several customers.
 
-## Status
+## Decisions (2026-12-16)
 
-Design phase. Open decisions:
-
-| Decision | Options | Recommendation |
-|---|---|---|
-| Customer channel | support@ mailbox, website chat, both | Start with the support@ mailbox |
-| Email hosting platform | cPanel/WHM, Google Workspace, Microsoft 365 | TBD |
-| Reply mode | Autonomous, draft + human approval | Draft + approval for the first weeks |
+| Decision | Choice |
+|---|---|
+| Customer channel | Both: support mailbox and website chat |
+| Email platforms | All three: Web Wizards hosting (cPanel-style), Microsoft 365, Google Workspace |
+| Reply mode | Agent replies on its own for up to 3 turns, reporting each step to Discord. **Testing phase:** every reply is a draft that Neville approves. |
+| Knowledge source | The flow on https://www.webwizards.com.au/email-help/ |
 
 ## Layout
 
 - `docs/architecture.md` — how the pieces fit together
 - `docs/discord-reports.md` — format of team reports and escalation rules
 - `prompts/system-prompt.md` — the agent's system prompt
-- `knowledge-base/` — troubleshooting playbooks the agent follows
+- `knowledge-base/00-web-wizards-facts.md` — contacts, mail settings, house rules
+- `knowledge-base/01-triage-flow.md` — question flow (same as the email-help page)
+- `knowledge-base/02-resolutions.md` — every outcome, who solves it, what to say
+- `knowledge-base/diagnostics/` — DNS, bounce codes, SPF/DKIM/DMARC checks
